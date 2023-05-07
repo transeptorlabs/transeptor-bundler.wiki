@@ -1,14 +1,12 @@
 # Proposal: OpNode a Standalone ERC-4337 Open Source Bundler
-The following document is a proposal for a standalone [ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) Bundler node. We have carefully considered the motivation behind ERC-4337 and its priorities and have tailored our proposal to meet those requirements. This proposal document outlines our approach, methodology, roadmap for the project, and the expected outcomes and deliverables.
+The following document proposes a standalone [ERC-4337](https://eips.ethereum.org/EIPS/eip-4337) Bundler node. This proposal document outlines our approach, methodology, roadmap for the project, and the expected outcomes and deliverables. We have carefully considered the motivation behind ERC-4337 and its priorities and have tailored our proposal to meet those requirements.
 
 ## Abstract
-One of the crucial components of the ERC-4337 is bundlers, they are the infrastructure of Account Abstraction. The current ERC-4337 Bundler ecosystem needs bundler diversity and the ability to allow any actor to participate in the bundling process effortlessly. The more bundlers nodes participating in the Bundler network, the more decentralized and censorship-resistant the account abstraction layer can be. 
+One of the crucial components of the ERC-4337 is bundlers, which are the infrastructure of Account Abstraction. The ERC-4337 Bundler ecosystem needs bundler diversity and the ability to allow any actor to participate effortlessly in the bundling process. The more bundlers nodes participating in the Bundler network, the more decentralized and censorship-resistant the account abstraction layer can be.
 
 This proposal outlines the development of an open-source Bundler for ERC-4337. Bundler nodes that participate in the bundling of UserOperation need access to a diverse set of Bundler implementations. Having multiple Bundler options helps to increase the security, stability, and overall health of the account abstraction layer by reducing the risk of a single point of failure.
 
 By taking advantage of the growing ecosystem around ERC-4337 and making an open-source bundler, we can support a decentralized, secure account abstraction layer, thus promoting the adoption of account abstraction for developers and users.
-
-Overall, I am confident that the proposed account abstraction solution has the potential to make a significant impact on the Ethereum ecosystem, and I am excited to play an integral part in this effort. With your support, we can bring this project to life and help drive the continued growth and adoption of Ethereum.
 
 
 Contributors: [V00D00-child](https://github.com/V00D00-child)
@@ -51,7 +49,7 @@ Secondly, we will encourage community involvement and collaboration in the devel
 ## Methodology
 We need to develop a comprehensive plan that will enable us to effectively meet the project goals while considering all relevant factors and potential challenges. The following are some key factors that can aid us in the development of this plan:
 1. Research the current state of ERC-4337 implementation and smart contract interaction to identify pain points and areas for improvement.
-2. Research best practices for ERC-4337 bundler implementations to create a high-quality, user-friendly, and secure product.
+2. Research best practices for ERC-4337 bundler implementations to create a high-quality, user-friendly, secure product.
 3. Research and implement testing methodologies to ensure the functionality, reliability, and security of the bundler, SDK, and dapp.
 4. Research and implement documentation and tutorials to make it easier to onboard developers to ERC-4337, customize it to meet their specific needs, and contribute to the open-source project.
 5. Implement comprehensive testing methodologies, including unit tests, integration tests, and security audits, to ensure the Bundler's functionality, reliability, and security.
@@ -176,10 +174,10 @@ We understand the importance of timely and efficient project delivery and have d
 - [ ] **RPC provider Module (global singleton class)**
     - [ ] Init [rpc provider](https://docs.ethers.org/v5/api/providers/jsonrpc-provider/) using ethers.js to call eth client
     - [ ] Init signer wallet using mnemonic
-    - [ ] Init [flashbot provider](https://docs.flashbots.net/flashbots-auction/searchers/quick-start) to send bundle transctions
+    - [ ] Init [flashbot provider](https://docs.flashbots.net/flashbots-auction/searchers/quick-start) to send bundle transactions
 - [ ] **RPC provider Service**
     - [ ] Get provider from global Blockchain RPC provider Module
-    - [ ] Handle all rpc calls(debug/tracr) to eth clients
+    - [ ] Handle all rpc calls(debug/tracer) to eth clients
 - [ ] **eth RPC request Handlers**
     - [ ] eth_chainId
     - [ ] eth_supportedEntryPoints
@@ -207,8 +205,8 @@ We understand the importance of timely and efficient project delivery and have d
     - [ ] External database mempool, optional configuration (private mode only)
 - [ ] **ExecutionManager module**
     - [ ] collect UserOps from mempool into a bundle
-    - [ ] Automatically attempt(every `xmins`) to send a bundle - Flashbot integration (autobundling interval declared at program start)
-    - [ ] manully send bundle(debugging only, require autobundling to be configured off)
+    - [ ] Automatically attempt(every `xmins`) to send a bundle - Flashbot integration (auto bundling interval declared at program start)
+    - [ ] manually send bundle(debugging only, require auto bundling to be configured off)
 - [ ] **p2p module** (public mode only) [spec](https://github.com/JohnRising/4337-bundler-working-group/blob/p2p-specs/bundler-specs/p2p-interface.md)
 - [ ] **CI/CD**
     - [ ] Docker image `v0.1.0`
@@ -267,5 +265,3 @@ We understand the importance of timely and efficient project delivery and have d
 - [Infura- Ethereum RPCs, Methods and Calls](https://blog.infura.io/post/ethereum-rpcs-methods)
 - [Explained - Remote Procedure Calls (RPC)](https://www.youtube.com/watch?v=QmhTjsOOrlw&t=854s)
 - [Issues in RPC & How They're Resolved](https://www.youtube.com/watch?v=jH3RezOHROU)
-
-
